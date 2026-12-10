@@ -1,0 +1,10 @@
+# 🧪 Casos de Prueba Manuales (Test Cases)
+
+| ID | Módulo | Título del Caso | Precondiciones | Pasos de Ejecución | Resultado Esperado | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | Catálogo | Cargar platos por categoría desde TheMealDB | Conexión a internet activa | 1. Abrir la aplicación.<br>2. Seleccionar una categoría (ej. *Chicken*). | Se muestran las tarjetas de platos con nombre e imagen correspondientes a la categoría. | Pendiente |
+| **TC-02** | Pedido | Crear pedido válido con 1 plato (Valor límite inferior) | Menú cargado | 1. Seleccionar un plato con cantidad `1`.<br>2. Ingresar identificador `"Mesa 1"`.<br>3. Confirmar pedido. | El pedido se crea con estado `PENDING` y aparece en la cola de cocina. | Pendiente |
+| **TC-03** | Pedido | Rechazar pedido sin identificador de mesa/cliente (Prueba negativa) | Menú cargado con 1 plato seleccionado | 1. Dejar vacío el campo de mesa/cliente.<br>2. Intentar enviar el pedido. | El sistema bloquea el envío y muestra un mensaje de validación obligatorio. | Pendiente |
+| **TC-04** | Pedido | Rechazar cantidad igual a `0` o negativa (BVA) | Menú cargado | 1. Intentar establecer cantidad `0` o `-1` en un plato.<br>2. Confirmar pedido. | La interfaz o la BD (`CHECK quantity > 0`) impide registrar cantidades menores a `1`. | Pendiente |
+| **TC-05** | Cola FIFO | Verificar orden cronológico de llegada en cocina | Existen al menos 2 pedidos creados en distintos minutos | 1. Crear Pedido A (`Mesa 1`).<br>2. Crear Pedido B (`Mesa 2`).<br>3. Consultar la vista de cocina. | El Pedido A aparece antes que el Pedido B (`created_at ASC`). | Pendiente |
+| **TC-06** | Estados | Actualizar estado del pedido hasta entrega | Existe un pedido en estado `PENDING` | 1. Cambiar estado a `PREPARING`.<br>2. Cambiar a `READY`.<br>3. Cambiar a `DELIVERED`. | Cada transición actualiza el estado en pantalla y en la tabla `orders` (`updated_at`). | Pendiente |
