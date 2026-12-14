@@ -1,0 +1,1 @@
+import { fetchMealDbData } from './mealApi.js';
